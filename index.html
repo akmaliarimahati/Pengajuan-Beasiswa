@@ -117,11 +117,72 @@
     <section id="hasil" class="hasil tersembunyi" aria-live="polite"></section>
   </main>
 
+  <!-- Wadah efek balon / konfeti meletus -->
+  <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+
+  <!-- Alert Modal Popup -->
+  <div id="alertBackdrop" class="alert-backdrop tersembunyi" role="dialog" aria-modal="true" aria-labelledby="alertTitle">
+    <div id="alertBox" class="alert-box">
+      <div id="alertEmot" class="alert-emot">🎉💥</div>
+      <h2 id="alertTitle" class="alert-title">Berhasil!</h2>
+      <p id="alertMessage" class="alert-message"></p>
+      <button type="button" id="alertCloseBtn" class="alert-btn">Oke, Mengerti</button>
+    </div>
+  </div>
+
   <script src="src/pengajuanBeasiswa.js"></script>
   <script>
     const form = document.getElementById("formPengajuan");
     const hasilBox = document.getElementById("hasil");
+    const alertBackdrop = document.getElementById("alertBackdrop");
+    const alertBox = document.getElementById("alertBox");
+    const alertEmot = document.getElementById("alertEmot");
+    const alertTitle = document.getElementById("alertTitle");
+    const alertMessage = document.getElementById("alertMessage");
+    const alertCloseBtn = document.getElementById("alertCloseBtn");
+    const confettiLayer = document.getElementById("confettiLayer");
     const riwayatPengajuan = [];
+
+    function munculkanBalonMeletus() {
+      const emotList = ["🎈", "💥", "🎉", "✨", "🎊", "🎆"];
+      for (let i = 0; i < 24; i++) {
+        const piece = document.createElement("span");
+        piece.className = "confetti-piece";
+        piece.textContent = emotList[i % emotList.length];
+        piece.style.left = `${Math.random() * 100}%`;
+        piece.style.fontSize = `${1.2 + Math.random() * 1.1}rem`;
+        piece.style.animationDuration = `${1.1 + Math.random() * 1.1}s`;
+        piece.style.animationDelay = `${Math.random() * 0.25}s`;
+        confettiLayer.appendChild(piece);
+
+        piece.addEventListener("animationend", () => piece.remove());
+      }
+    }
+
+    function tampilkanAlert({ berhasil, judul, detailHtml }) {
+      alertBox.classList.remove("alert-sukses", "alert-gagal");
+      if (berhasil) {
+        alertBox.classList.add("alert-sukses");
+        alertEmot.textContent = "🎈💥🎉";
+        munculkanBalonMeletus();
+      } else {
+        alertBox.classList.add("alert-gagal");
+        alertEmot.textContent = "⚠️❌";
+      }
+      alertTitle.textContent = judul;
+      alertMessage.innerHTML = detailHtml;
+      alertBackdrop.classList.remove("tersembunyi");
+    }
+
+    alertCloseBtn.addEventListener("click", () => {
+      alertBackdrop.classList.add("tersembunyi");
+    });
+
+    alertBackdrop.addEventListener("click", (e) => {
+      if (e.target === alertBackdrop) {
+        alertBackdrop.classList.add("tersembunyi");
+      }
+    });
 
     form.addEventListener("submit", (event) => {
       event.preventDefault();
@@ -157,15 +218,27 @@
       hasilBox.classList.remove("tersembunyi", "sukses", "gagal");
       if (res.berhasil) {
         riwayatPengajuan.push(res.pengajuan.nim);
-        hasilBox.classList.add("sukses");
-        hasilBox.innerHTML = `
-          <strong>&#10004; ${res.pesan}</strong><br />
+        const detailHtml = `
+          <strong>${res.pesan}</strong><br />
           NIM: ${res.pengajuan.nim} | Nama: ${res.pengajuan.namaMahasiswa}<br />
           Status: <b>${res.pengajuan.status}</b>
         `;
+        hasilBox.classList.add("sukses");
+        hasilBox.innerHTML = `🎈💥 ${detailHtml}`;
+        tampilkanAlert({
+          berhasil: true,
+          judul: "Pengajuan Terkirim!",
+          detailHtml,
+        });
       } else {
+        const detailHtml = `<strong>Gagal:</strong> ${res.pesan}`;
         hasilBox.classList.add("gagal");
-        hasilBox.innerHTML = `<strong>&#9888; Gagal:</strong> ${res.pesan}`;
+        hasilBox.innerHTML = detailHtml;
+        tampilkanAlert({
+          berhasil: false,
+          judul: "Pengajuan Gagal",
+          detailHtml,
+        });
       }
     });
   </script>
