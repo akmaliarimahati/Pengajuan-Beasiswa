@@ -1,0 +1,34 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [ "**" ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Lint (Syntax Check)
+        run: |
+          node --check src/pengajuanBeasiswa.js
+          node --check tests/pengajuanBeasiswa.test.js
+
+      - name: Run Unit Tests
+        run: node --test
+
+      - name: Build Artifact
+        run: |
+          mkdir -p dist
+          cp index.html style.css dist/
+          cp -r src dist/src

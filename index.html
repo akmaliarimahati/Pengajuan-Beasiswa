@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistem Pengajuan Beasiswa</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Form Pengajuan Beasiswa</h1>
+    <p class="subtitle">Periode aktif: 2026-11-01 s.d. 2026-12-31 | Minimal IPK: 3.25 | Berkas: PDF (&le; 2048 KB)</p>
+
+    <form id="formPengajuan" novalidate>
+      <label for="beasiswa">Jenis Beasiswa</label>
+      <select id="beasiswa" name="beasiswa">
+        <option value="1" data-nama="Beasiswa Prestasi Akademik" data-buka="2026-11-01" data-tutup="2026-12-31" data-ipk="3.25">
+          Beasiswa Prestasi Akademik (Min IPK 3.25)
+        </option>
+        <option value="2" data-nama="Beasiswa KIP / Bantuan Ekonomi" data-buka="2026-11-01" data-tutup="2026-12-31" data-ipk="2.75">
+          Beasiswa KIP / Bantuan Ekonomi (Min IPK 2.75)
+        </option>
+      </select>
+
+      <label for="nim">NIM</label>
+      <input type="text" id="nim" name="nim" placeholder="Contoh: 254107060039" required />
+
+      <label for="nama">Nama Mahasiswa</label>
+      <input type="text" id="nama" name="nama" placeholder="Nama lengkap" required />
+
+      <label for="ipk">IPK</label>
+      <input type="number" step="0.01" id="ipk" name="ipk" placeholder="Contoh: 3.75" required />
+
+      <label for="penghasilan">Penghasilan Orang Tua (Rp)</label>
+      <input type="number" id="penghasilan" name="penghasilan" placeholder="Contoh: 3500000" required />
+
+      <label for="tanggal">Tanggal Pengajuan</label>
+      <input type="date" id="tanggal" name="tanggal" value="2026-12-02" required />
+
+      <label for="berkas">Berkas Persyaratan (.pdf, maks 2048 KB)</label>
+      <input type="file" id="berkas" name="berkas" accept=".pdf,application/pdf" multiple required />
+
+      <label for="alasan">Alasan Pengajuan</label>
+      <textarea id="alasan" name="alasan" rows="3" placeholder="Tuliskan alasan pengajuan beasiswa..." required></textarea>
+
+      <button type="submit">Kirim Pengajuan</button>
+    </form>
+
+    <section id="hasil" class="hasil tersembunyi" aria-live="polite"></section>
+  </main>
+
+  <script src="src/pengajuanBeasiswa.js"></script>
+  <script>
+    const form = document.getElementById("formPengajuan");
+    const hasilBox = document.getElementById("hasil");
+    const riwayatPengajuan = [];
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const selectEl = document.getElementById("beasiswa");
+      const opt = selectEl.options[selectEl.selectedIndex];
+      const beasiswa = {
+        idBeasiswa: Number(opt.value),
+        nama: opt.dataset.nama,
+        tglBuka: opt.dataset.buka,
+        tglTutup: opt.dataset.tutup,
+        minimalIpk: Number(opt.dataset.ipk),
+      };
+
+      const files = Array.from(document.getElementById("berkas").files);
+      const berkasList = files.map((file) => ({
+        namaFile: file.name,
+        ukuranKb: Math.max(1, Math.round(file.size / 1024)),
+      }));
+
+      const res = ajukanBeasiswa({
+        beasiswa,
+        nim: document.getElementById("nim").value,
+        namaMahasiswa: document.getElementById("nama").value,
+        ipk: document.getElementById("ipk").value,
+        penghasilanOrtu: document.getElementById("penghasilan").value,
+        alasan: document.getElementById("alasan").value,
+        berkasList,
+        tanggalPengajuan: document.getElementById("tanggal").value,
+        riwayatNim: riwayatPengajuan,
+      });
+
+      hasilBox.classList.remove("tersembunyi", "sukses", "gagal");
+      if (res.berhasil) {
+        riwayatPengajuan.push(res.pengajuan.nim);
+        hasilBox.classList.add("sukses");
+        hasilBox.innerHTML = `
+          <strong>${res.pesan}</strong><br />
+          NIM: ${res.pengajuan.nim} | Nama: ${res.pengajuan.namaMahasiswa}<br />
+          Status: <b>${res.pengajuan.status}</b>
+        `;
+      } else {
+        hasilBox.classList.add("gagal");
+        hasilBox.innerHTML = `<strong>Gagal:</strong> ${res.pesan}`;
+      }
+    });
+  </script>
+</body>
+</html>
