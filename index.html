@@ -8,11 +8,33 @@
 </head>
 <body>
   <main class="container">
-    <h1>Form Pengajuan Beasiswa</h1>
-    <p class="subtitle">Periode aktif: 2026-11-01 s.d. 2026-12-31 | Minimal IPK: 3.25 | Berkas: PDF (&le; 2048 KB)</p>
+    <header class="form-header">
+      <div class="logo-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+          <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/>
+        </svg>
+      </div>
+      <div>
+        <span class="campus-tag">PORTAL KEMAHASISWAAN</span>
+        <h1>Form Pengajuan Beasiswa</h1>
+      </div>
+    </header>
+
+    <div class="info-banner">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+      </svg>
+      <span>Periode aktif: <strong>2026-11-01 s.d. 2026-12-31</strong> | Min IPK: <strong>3.25</strong> | Berkas: <strong>PDF (&le; 2048 KB)</strong></span>
+    </div>
 
     <form id="formPengajuan" novalidate>
-      <label for="beasiswa">Jenis Beasiswa</label>
+      <label for="beasiswa">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+        </svg>
+        Jenis Beasiswa
+      </label>
       <select id="beasiswa" name="beasiswa">
         <option value="1" data-nama="Beasiswa Prestasi Akademik" data-buka="2026-11-01" data-tutup="2026-12-31" data-ipk="3.25">
           Beasiswa Prestasi Akademik (Min IPK 3.25)
@@ -22,28 +44,74 @@
         </option>
       </select>
 
-      <label for="nim">NIM</label>
+      <label for="nim">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/>
+        </svg>
+        NIM
+      </label>
       <input type="text" id="nim" name="nim" placeholder="Contoh: 254107060039" required />
 
-      <label for="nama">Nama Mahasiswa</label>
+      <label for="nama">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+        </svg>
+        Nama Mahasiswa
+      </label>
       <input type="text" id="nama" name="nama" placeholder="Nama lengkap" required />
 
-      <label for="ipk">IPK</label>
-      <input type="number" step="0.01" id="ipk" name="ipk" placeholder="Contoh: 3.75" required />
+      <div class="grid-2">
+        <div>
+          <label for="ipk">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>
+            </svg>
+            IPK
+          </label>
+          <input type="number" step="0.01" id="ipk" name="ipk" placeholder="Contoh: 3.75" required />
+        </div>
 
-      <label for="penghasilan">Penghasilan Orang Tua (Rp)</label>
-      <input type="number" id="penghasilan" name="penghasilan" placeholder="Contoh: 3500000" required />
+        <div>
+          <label for="penghasilan">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/>
+            </svg>
+            Penghasilan Orang Tua (Rp)
+          </label>
+          <input type="number" id="penghasilan" name="penghasilan" placeholder="Contoh: 3500000" required />
+        </div>
+      </div>
 
-      <label for="tanggal">Tanggal Pengajuan</label>
+      <label for="tanggal">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        Tanggal Pengajuan
+      </label>
       <input type="date" id="tanggal" name="tanggal" value="2026-12-02" required />
 
-      <label for="berkas">Berkas Persyaratan (.pdf, maks 2048 KB)</label>
+      <label for="berkas">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+        </svg>
+        Berkas Persyaratan (.pdf, maks 2048 KB)
+      </label>
       <input type="file" id="berkas" name="berkas" accept=".pdf,application/pdf" multiple required />
 
-      <label for="alasan">Alasan Pengajuan</label>
+      <label for="alasan">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+        </svg>
+        Alasan Pengajuan
+      </label>
       <textarea id="alasan" name="alasan" rows="3" placeholder="Tuliskan alasan pengajuan beasiswa..." required></textarea>
 
-      <button type="submit">Kirim Pengajuan</button>
+      <button type="submit">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+        Kirim Pengajuan
+      </button>
     </form>
 
     <section id="hasil" class="hasil tersembunyi" aria-live="polite"></section>
@@ -91,13 +159,13 @@
         riwayatPengajuan.push(res.pengajuan.nim);
         hasilBox.classList.add("sukses");
         hasilBox.innerHTML = `
-          <strong>${res.pesan}</strong><br />
+          <strong>&#10004; ${res.pesan}</strong><br />
           NIM: ${res.pengajuan.nim} | Nama: ${res.pengajuan.namaMahasiswa}<br />
           Status: <b>${res.pengajuan.status}</b>
         `;
       } else {
         hasilBox.classList.add("gagal");
-        hasilBox.innerHTML = `<strong>Gagal:</strong> ${res.pesan}`;
+        hasilBox.innerHTML = `<strong>&#9888; Gagal:</strong> ${res.pesan}`;
       }
     });
   </script>
