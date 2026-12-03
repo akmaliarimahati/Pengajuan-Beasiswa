@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistem Pengajuan Beasiswa</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="form-header">
+      <div class="logo-badge" aria-hidden="true">
+        <i class="bi bi-mortarboard-fill"></i>
+      </div>
+      <div>
+        <span class="campus-tag">PORTAL KEMAHASISWAAN</span>
+        <h1>Sistem Pengajuan Beasiswa</h1>
+      </div>
+    </header>
+
+    <nav class="nav-tabs" aria-label="Navigasi Halaman">
+      <button type="button" id="tabForm" class="tab-btn aktif">
+        <i class="bi bi-ui-checks"></i> Form Pengajuan
+      </button>
+      <button type="button" id="tabDashboard" class="tab-btn">
+        <i class="bi bi-grid-1x2-fill"></i> Dashboard (<span id="badgeCount">0</span>)
+      </button>
+    </nav>
+
+    <section id="viewForm">
+      <div class="info-banner">
+        <i class="bi bi-info-circle-fill"></i>
+        <span>Periode aktif: <strong>2026-11-01 s.d. 2026-12-31</strong> | Min IPK: <strong>3.25</strong> | Berkas: <strong>PDF (&le; 2048 KB)</strong></span>
+      </div>
+
+      <form id="formPengajuan" novalidate>
+        <label for="beasiswa">
+          <i class="bi bi-award-fill"></i> Jenis Beasiswa
+        </label>
+        <select id="beasiswa" name="beasiswa">
+          <option value="1" data-nama="Beasiswa Prestasi Akademik" data-buka="2026-11-01" data-tutup="2026-12-31" data-ipk="3.25">
+            Beasiswa Prestasi Akademik (Min IPK 3.25)
+          </option>
+          <option value="2" data-nama="Beasiswa KIP / Bantuan Ekonomi" data-buka="2026-11-01" data-tutup="2026-12-31" data-ipk="2.75">
+            Beasiswa KIP / Bantuan Ekonomi (Min IPK 2.75)
+          </option>
+        </select>
+
+        <label for="nim">
+          <i class="bi bi-person-vcard-fill"></i> NIM
+        </label>
+        <input type="text" id="nim" name="nim" placeholder="Contoh: 254107060001" required />
+
+        <label for="nama">
+          <i class="bi bi-person-fill"></i> Nama Mahasiswa
+        </label>
+        <input type="text" id="nama" name="nama" placeholder="Nama lengkap" required />
+
+        <div class="grid-2">
+          <div>
+            <label for="prodi">
+              <i class="bi bi-book-half"></i> Program Studi (Prodi)
+            </label>
+            <input type="text" id="prodi" name="prodi" placeholder="Program Studi" required />
+          </div>
+
+          <div>
+            <label for="jurusan">
+              <i class="bi bi-building"></i> Jurusan
+            </label>
+            <input type="text" id="jurusan" name="jurusan" placeholder="Jurusan" required />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="ipk">
+              <i class="bi bi-graph-up-arrow"></i> IPK
+            </label>
+            <input type="number" step="0.01" id="ipk" name="ipk" placeholder="Contoh: 3.75" required />
+          </div>
+
+          <div>
+            <label for="penghasilan">
+              <i class="bi bi-cash-stack"></i> Penghasilan Orang Tua (Rp)
+            </label>
+            <input type="number" id="penghasilan" name="penghasilan" placeholder="Contoh: 3500000" required />
+          </div>
+        </div>
+
+        <label for="tanggal">
+          <i class="bi bi-calendar-event-fill"></i> Tanggal Pengajuan
+        </label>
+        <input type="date" id="tanggal" name="tanggal" value="2026-12-03" required />
+
+        <div class="berkas-group">
+          <div class="berkas-group-title">
+            <i class="bi bi-folder-fill"></i>
+            Berkas Persyaratan Wajib (.pdf, maks 2048 KB / berkas)
+          </div>
+
+          <div class="berkas-item">
+            <label for="berkasKtm">
+              <i class="bi bi-credit-card-2-front-fill"></i> 1. Kartu Tanda Mahasiswa (KTM)
+            </label>
+            <input type="file" id="berkasKtm" accept=".pdf,application/pdf" required />
+          </div>
+
+          <div class="berkas-item">
+            <label for="berkasTranskrip">
+              <i class="bi bi-file-earmark-bar-graph-fill"></i> 2. Transkrip Nilai
+            </label>
+            <input type="file" id="berkasTranskrip" accept=".pdf,application/pdf" required />
+          </div>
+
+          <div class="berkas-item">
+            <label for="berkasPenghasilan">
+              <i class="bi bi-file-earmark-text-fill"></i> 3. Surat Keterangan Penghasilan Orang Tua
+            </label>
+            <input type="file" id="berkasPenghasilan" accept=".pdf,application/pdf" required />
+          </div>
+        </div>
+
+        <label for="alasan">
+          <i class="bi bi-chat-left-text-fill"></i> Alasan Pengajuan
+        </label>
+        <textarea id="alasan" name="alasan" rows="3" placeholder="Tuliskan alasan pengajuan beasiswa..." required></textarea>
+
+        <button type="submit" class="btn-primary">
+          <i class="bi bi-send-fill"></i> Kirim Pengajuan
+        </button>
+      </form>
+
+      <section id="hasil" class="hasil tersembunyi" aria-live="polite"></section>
+    </section>
+
+    <section id="viewDashboard" class="tersembunyi">
+      <div class="dash-stats">
+        <div class="stat-card">
+          <span class="stat-label"><i class="bi bi-collection-fill"></i> Total Pengajuan</span>
+          <strong id="statTotal" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label"><i class="bi bi-hourglass-split"></i> Menunggu Verifikasi</span>
+          <strong id="statMenunggu" class="stat-value">0</strong>
+        </div>
+      </div>
+
+      <div id="dashEmpty" class="dash-empty">
+        <i class="bi bi-inbox"></i><br />
+        Belum ada data pengajuan yang masuk. Silakan isi form pengajuan terlebih dahulu.
+      </div>
+
+      <div id="dashList" class="dash-list"></div>
+
+      <button type="button" id="btnKembaliForm" class="btn-primary">
+        <i class="bi bi-plus-circle-fill"></i> Buat Pengajuan Baru
+      </button>
+    </section>
+  </main>
+
+  <div id="alertBackdrop" class="alert-backdrop tersembunyi" role="dialog" aria-modal="true" aria-labelledby="alertTitle">
+    <div id="alertBox" class="alert-box">
+      <div id="alertEmot" class="alert-emot">
+        <i class="bi bi-check-circle-fill"></i>
+      </div>
+      <h2 id="alertTitle" class="alert-title">Berhasil!</h2>
+      <p id="alertMessage" class="alert-message"></p>
+      <button type="button" id="alertCloseBtn" class="btn-primary alert-btn">
+        <i class="bi bi-check2"></i> Oke, Mengerti
+      </button>
+    </div>
+  </div>
+
+  <script src="src/pengajuanBeasiswa.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
