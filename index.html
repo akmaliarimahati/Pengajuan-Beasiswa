@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistem Pengajuan Beasiswa</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./src/main/css/style.css" />
+</head>
+<body class="bg-light">
+  <nav class="navbar navbar-dark bg-primary shadow-sm mb-4">
+    <div class="container">
+      <span class="navbar-brand fw-bold">Sistem Pengajuan Beasiswa</span>
+      <span class="text-white-50 small">Portal Kemahasiswaan • Politeknik Negeri Malang</span>
+    </div>
+  </nav>
+
+  <main class="container pb-5">
+    <div class="row g-4">
+      <!-- Form Pengajuan Beasiswa -->
+      <div class="col-lg-7">
+        <div class="card shadow-sm border-0">
+          <div class="card-header bg-white py-3">
+            <h5 class="mb-0 fw-semibold text-primary">Formulir Pengajuan Beasiswa</h5>
+          </div>
+          <div class="card-body">
+            <div id="alertPengajuan" class="alert d-none" role="alert"></div>
+
+            <form id="formPengajuan" novalidate>
+              <div class="mb-3">
+                <label for="nim" class="form-label">NIM Mahasiswa</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="nim"
+                  placeholder="Contoh: 254107060039"
+                />
+              </div>
+
+              <div class="mb-3">
+                <label for="idBeasiswa" class="form-label">Jenis Beasiswa</label>
+                <select class="form-select" id="idBeasiswa"></select>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="ipk" class="form-label">IPK Terakhir (0.00 - 4.00)</label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    class="form-control"
+                    id="ipk"
+                    placeholder="3.85"
+                  />
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="penghasilanOrtu" class="form-label">Penghasilan Orang Tua (Rp)</label>
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="penghasilanOrtu"
+                    placeholder="3000000"
+                  />
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="alasan" class="form-label">Alasan Pengajuan</label>
+                <textarea
+                  class="form-control"
+                  id="alasan"
+                  rows="3"
+                  placeholder="Tuliskan alasan mengajukan beasiswa (min. 5 karakter)"
+                ></textarea>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label d-block">Berkas Persyaratan Wajib</label>
+                <div class="border rounded p-3 bg-light">
+                  <div class="form-check mb-2">
+                    <input class="form-check-input berkas-check" type="checkbox" value="KTM" id="berkasKtm" checked />
+                    <label class="form-check-label" for="berkasKtm">Scan KTM (ktm.pdf - 450 KB)</label>
+                  </div>
+                  <div class="form-check mb-2">
+                    <input class="form-check-input berkas-check" type="checkbox" value="TRANSKRIP" id="berkasTranskrip" checked />
+                    <label class="form-check-label" for="berkasTranskrip">Transkrip Nilai (transkrip.pdf - 600 KB)</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input berkas-check" type="checkbox" value="SURAT_PENGHASILAN" id="berkasPenghasilan" checked />
+                    <label class="form-check-label" for="berkasPenghasilan">Surat Penghasilan Orang Tua (slip_gaji.pdf - 300 KB)</label>
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary w-100 fw-semibold">
+                Kirim Pengajuan
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel Kanan: Riwayat Pengajuan -->
+      <div class="col-lg-5" id="panelKanan">
+        <div class="card shadow-sm border-0">
+          <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+            <h6 class="mb-0 fw-semibold text-primary">Riwayat Pengajuan Saya</h6>
+            <button id="btnReset" type="button" class="btn btn-sm btn-outline-danger">Reset</button>
+          </div>
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-hover mb-0 small">
+                <thead class="table-light">
+                  <tr>
+                    <th>ID</th>
+                    <th>NIM</th>
+                    <th>Beasiswa</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="tabelRiwayat"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="./src/main/js/main.js"></script>
+</body>
+</html>
