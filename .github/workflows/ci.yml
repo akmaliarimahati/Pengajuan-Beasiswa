@@ -1,34 +1,40 @@
-name: CI Pipeline
+#### 18. `.github/workflows/ci.yml`
+```yaml
+name: CI Pipeline - Pengajuan Beasiswa
 
 on:
   push:
-    branches: [ "**" ]
+    branches: [main, develop, "feature/*"]
   pull_request:
-    branches: [ main, develop ]
+    branches: [main, develop]
 
 jobs:
-  ci:
+  ci-lint-test-build:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Setup Node.js LTS
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: "20"
 
-      - name: Lint (Syntax Check)
-        run: |
-          node --check src/pengajuanBeasiswa.js
-          node --check tests/pengajuanBeasiswa.test.js
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run Linter
+        run: npm run lint
 
       - name: Run Unit Tests
-        run: node --test
+        run: npm test
 
-      - name: Build Artifact
-        run: |
-          mkdir -p dist
-          cp index.html style.css dist/
-          cp -r src dist/src
+      - name: Build Static Web Artifact
+        run: npm run build
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pengajuan-beasiswa-web-dist
+          path: dist/
